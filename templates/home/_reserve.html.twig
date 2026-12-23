@@ -1,0 +1,46 @@
+<section id="reserve" class="reserve">
+    <div class="reserve-card">
+        <h2>A table for tonight?</h2>
+        <p>Tuesday to Sunday, 13:00 to 16:00 and 20:00 to 24:00. Add guests and watch the table fill up.</p>
+        <form action="{{ path('api_reservations') }}" method="post" novalidate>
+            <div class="field guests">
+                <label for="guests">Guests</label>
+                <div class="stepper">
+                    <button type="button" data-guests="-1" aria-label="One guest less">−</button>
+                    <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="{{ max_guests }}" value="4">
+                    <span class="guest-word">guests</span>
+                    <button type="button" data-guests="1" aria-label="One guest more">+</button>
+                </div>
+                <p class="error" data-error="guests" role="alert"></p>
+            </div>
+            <div class="field">
+                <label for="date">Day</label>
+                <input id="date" name="date" type="date" min="{{ today }}" max="{{ last_day }}" required>
+            </div>
+            <div class="field">
+                <label for="time">Time</label>
+                <select id="time" name="time">
+                    {% for slot in slots %}<option{{ slot == '21:00' ? ' selected' }}>{{ slot }}</option>{% endfor %}
+                </select>
+            </div>
+            <p class="error wide" data-error="date" role="alert"></p>
+            <div class="field wide">
+                <label for="guest-name">Name</label>
+                <input id="guest-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+                <p class="error" data-error="name" role="alert"></p>
+            </div>
+            <button class="button wide" type="submit">Book the table</button>
+            <p class="error wide" data-error="request" role="alert"></p>
+        </form>
+        <div class="done" tabindex="-1" hidden>
+            <p class="reference"></p>
+            <h3>Your table is booked</h3>
+            <p class="summary"></p>
+            <button class="pill" type="button">Book another</button>
+        </div>
+    </div>
+    <footer>
+        <p>PLATIVO is a concept restaurant. Orders and bookings are stored by this demo only.</p>
+        <p>© Dhia Eddine Saied</p>
+    </footer>
+</section>

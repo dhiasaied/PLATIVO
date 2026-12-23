@@ -1,0 +1,39 @@
+<dialog id="order-sheet" class="sheet" aria-labelledby="order-title" data-lenis-prevent>
+    <div class="panel">
+        <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+        <h2 id="order-title">Your order</h2>
+        <p class="empty">Nothing here yet. Spin the table and pick a pizza.</p>
+        <ul class="lines" hidden></ul>
+        <template>
+            <li>
+                <span class="what"><strong class="name"></strong><span class="size"></span></span>
+                <span class="amount"><button type="button">−</button><span class="quantity"></span><button type="button">+</button></span>
+                <span class="sum"></span>
+            </li>
+        </template>
+        <form action="{{ path('api_orders') }}" method="post" novalidate hidden>
+            <p class="error" data-error="items" role="alert"></p>
+            <fieldset class="sizes">
+                <legend>How would you like it?</legend>
+                <label><input type="radio" name="service" value="table" checked><span>At the table</span></label>
+                <label><input type="radio" name="service" value="pickup"><span>Pick up</span></label>
+            </fieldset>
+            <div class="field">
+                <label for="order-name">Name</label>
+                <input id="order-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+                <p class="error" data-error="name" role="alert"></p>
+            </div>
+            <div class="field">
+                <label for="order-note">Note for the kitchen (optional)</label>
+                <input id="order-note" name="note" type="text" maxlength="240">
+            </div>
+            <button class="button" type="submit">Send order <b></b></button>
+            <p class="error" data-error="request" role="alert"></p>
+        </form>
+        <div class="done" tabindex="-1" hidden>
+            <p class="reference"></p>
+            <h3>The kitchen has it</h3>
+            <p class="summary"></p>
+        </div>
+    </div>
+</dialog>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#15110e">
+        <meta name="description" content="{% block description %}PLATIVO is a wood-fired pizzeria menu you can spin: turn the table, open a pizza, see what is in it and order.{% endblock %}">
+        <title>{% block title %}PLATIVO · The menu that turns{% endblock %}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/mark.svg') }}">
+        <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/bricolage-grotesque-latin-opsz-normal.woff2') }}" crossorigin>
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        {% block javascripts %}{{ importmap('app', {nonce: csp_nonce()}) }}{% endblock %}
+    </head>
+    <body>
+        {% block body %}{% endblock %}
+    </body>
+</html>

@@ -1,0 +1,25 @@
+<dialog id="dish-sheet" class="sheet" aria-labelledby="dish-title" data-lenis-prevent>
+    <div class="panel">
+        <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+        <img class="portrait" width="160" height="160" alt="" hidden>
+        <h2 id="dish-title"></h2>
+        <p class="about"></p>
+        <div class="ingredients">
+            <h3>Ingredients</h3>
+            <div class="chips"></div>
+            <p class="lift-hint">Tap an ingredient to see it on its own. Drag the pizza to turn it.</p>
+        </div>
+        <div class="allergens">
+            <h3>Allergens</h3>
+            <div class="chips"></div>
+        </div>
+        <fieldset class="sizes">
+            <legend>Size</legend>
+            {% for size in menu.sizes %}
+                <label><input type="radio" name="size" value="{{ size.id }}" data-diameter="{{ size.diameter }}"{{ loop.first ? ' checked' }}>
+                    <span>{{ size.label }}, {{ size.diameter }} cm</span>{% if size.surcharge %}<b>+{{ size.surcharge|amount }} {{ currency_symbol() }}</b>{% endif %}</label>
+            {% endfor %}
+        </fieldset>
+        <button class="button add" type="button">Add to order <b></b></button>
+    </div>
+</dialog>

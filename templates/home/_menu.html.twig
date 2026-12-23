@@ -1,0 +1,31 @@
+<section id="menu" class="menu">
+    <div class="menu-head">
+        <h2 data-reveal>The whole menu</h2>
+        <fieldset class="filters" data-reveal>
+            <legend>Filter the dishes</legend>
+            <label class="chip"><input type="checkbox" value="vegetarian">Vegetarian</label>
+            {% for id, label in menu.allergens %}
+                <label class="chip"><input type="checkbox" value="{{ id }}">Without {{ label|lower }}</label>
+            {% endfor %}
+            <span class="filter-status" role="status"></span>
+        </fieldset>
+    </div>
+    <div class="columns">
+        {% for section in menu.sections %}
+            <div class="column" data-reveal>
+                <h3>{{ section.title }}</h3>
+                <ul>
+                    {% for item in section.items %}
+                        <li data-dish="{{ item.id }}" data-vegetarian="{{ item.vegetarian ? 1 : 0 }}" data-allergens="{{ item.allergens|join(' ') }}">
+                            <button type="button">
+                                {% if section.sized %}<img width="56" height="56" alt="" hidden>{% endif %}
+                                <span class="what"><strong>{{ item.name }}</strong><span>{{ item.wheel|default(false) ? item.ingredients|column('label')|join(', ') : item.description }}</span></span>
+                                <span class="price">{{ item.price|amount }} {{ currency_symbol() }}</span>
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+</section>

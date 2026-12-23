@@ -1,0 +1,107 @@
+{
+  "currency": "EUR",
+  "sizes": [
+    { "id": "regular", "label": "Regular", "diameter": 30, "surcharge": 0 },
+    { "id": "large", "label": "Large", "diameter": 36, "surcharge": 300 }
+  ],
+  "allergens": { "gluten": "Gluten", "milk": "Milk", "nuts": "Tree nuts", "egg": "Egg", "sulphites": "Sulphites" },
+  "sections": [
+    {
+      "id": "pizzas", "title": "Pizzas", "sized": true,
+      "items": [
+        {
+          "id": "marinara", "name": "Marinara", "price": 950, "wheel": true, "vegetarian": true,
+          "description": "The oldest one in the book. No cheese to hide behind: just tomato, garlic and good oil. If this is right, everything is.",
+          "ingredients": [
+            { "label": "San Marzano tomato", "layer": "base" },
+            { "label": "Garlic", "layer": "garlic" },
+            { "label": "Capers", "layer": "capers" },
+            { "label": "Basil", "layer": "basil" },
+            { "label": "Olive oil", "layer": "base" }
+          ],
+          "allergens": ["gluten"]
+        },
+        {
+          "id": "burrata-rocket", "name": "Burrata & rocket", "price": 1450, "wheel": true, "vegetarian": false,
+          "description": "Out of the fire first, dressed second. Cold burrata, cured ham and rocket land on the hot base and break at the table.",
+          "ingredients": [
+            { "label": "Burrata", "layer": "burrata" },
+            { "label": "Prosciutto", "layer": "prosciutto" },
+            { "label": "Cherry tomato", "layer": "cherry" },
+            { "label": "Rocket", "layer": "rocket" }
+          ],
+          "allergens": ["gluten", "milk"]
+        },
+        {
+          "id": "funghi-truffle", "name": "Funghi & truffle", "price": 1590, "wheel": true, "vegetarian": true,
+          "description": "A white base of truffle cream, mushrooms roasted until they crisp at the edges, and wide shavings of aged parmesan.",
+          "ingredients": [
+            { "label": "Truffle cream", "layer": "base" },
+            { "label": "Mushrooms", "layer": "mushroom" },
+            { "label": "Parmesan", "layer": "parmesan" },
+            { "label": "Rocket", "layer": "rocket" }
+          ],
+          "allergens": ["gluten", "milk"]
+        },
+        {
+          "id": "diavola", "name": "Diavola", "price": 1350, "wheel": true, "vegetarian": false,
+          "description": "Spicy salami that curls into little cups in the heat, soft 'nduja, and fresh chilli for anyone still not convinced.",
+          "ingredients": [
+            { "label": "Spicy salami", "layer": "salami" },
+            { "label": "'Nduja", "layer": "nduja" },
+            { "label": "Red chilli", "layer": "chilli" },
+            { "label": "Mozzarella", "layer": "base" },
+            { "label": "Basil", "layer": "basil" }
+          ],
+          "allergens": ["gluten", "milk", "sulphites"]
+        },
+        {
+          "id": "ortolana", "name": "Ortolana", "price": 1290, "wheel": true, "vegetarian": true,
+          "description": "The garden, roasted in the same oven. Courgette, sweet peppers, black olives and red onion over melted mozzarella.",
+          "ingredients": [
+            { "label": "Courgette", "layer": "courgette" },
+            { "label": "Sweet pepper", "layer": "pepper" },
+            { "label": "Black olives", "layer": "olive" },
+            { "label": "Red onion", "layer": "onion" },
+            { "label": "Mozzarella", "layer": "base" }
+          ],
+          "allergens": ["gluten", "milk"]
+        },
+        {
+          "id": "mortadella-pistachio", "name": "Mortadella & pistachio", "price": 1550, "wheel": true, "vegetarian": false,
+          "description": "Folded mortadella over a white base, torn stracciatella and a proper handful of crushed green pistachio.",
+          "ingredients": [
+            { "label": "Mortadella", "layer": "mortadella" },
+            { "label": "Stracciatella", "layer": "burrata" },
+            { "label": "Pistachio", "layer": "pistachio" },
+            { "label": "Basil", "layer": "basil" }
+          ],
+          "allergens": ["gluten", "milk", "nuts"]
+        },
+        {
+          "id": "margherita", "name": "Margherita", "price": 1050, "wheel": false, "vegetarian": true,
+          "description": "Tomato, fior di latte and basil.",
+          "ingredients": [{ "label": "Tomato" }, { "label": "Fior di latte" }, { "label": "Basil" }],
+          "allergens": ["gluten", "milk"]
+        }
+      ]
+    },
+    {
+      "id": "starters", "title": "To share", "sized": false,
+      "items": [
+        { "id": "whole-burrata", "name": "Whole burrata", "price": 900, "vegetarian": true, "description": "With roast tomatoes and warm bread from the oven.", "allergens": ["milk", "gluten"] },
+        { "id": "frittatina", "name": "Frittatina", "price": 650, "vegetarian": false, "description": "Fried pasta cake with béchamel, peas and ham.", "allergens": ["gluten", "milk", "egg"] },
+        { "id": "montanara", "name": "Montanara", "price": 550, "vegetarian": true, "description": "Small fried pizza with tomato and smoked cheese.", "allergens": ["gluten", "milk"] },
+        { "id": "charred-greens", "name": "Charred greens", "price": 600, "vegetarian": true, "description": "Broccoli, lemon, chilli and olive oil.", "allergens": [] }
+      ]
+    },
+    {
+      "id": "desserts", "title": "Sweet", "sized": false,
+      "items": [
+        { "id": "tiramisu", "name": "House tiramisù", "price": 600, "vegetarian": true, "description": "Made every night, served the day after.", "allergens": ["gluten", "milk", "egg"] },
+        { "id": "cannolo", "name": "Cannolo", "price": 450, "vegetarian": true, "description": "Filled when you order it, ricotta and pistachio.", "allergens": ["gluten", "milk", "nuts"] },
+        { "id": "lemon-sorbet", "name": "Lemon sorbet", "price": 400, "vegetarian": true, "description": "Lemon, sugar, water. That is all.", "allergens": [] }
+      ]
+    }
+  ]
+}

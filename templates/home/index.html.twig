@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas class="webgl" aria-hidden="true"></canvas>
+    <div class="loader" role="status"><span>Heating the oven</span><i></i></div>
+
+    {{ include('home/_header.html.twig') }}
+    <main id="main">
+        {{ include('home/_table.html.twig') }}
+        {{ include('home/_oven.html.twig') }}
+        {{ include('home/_menu.html.twig') }}
+        {{ include('home/_reserve.html.twig') }}
+    </main>
+    {{ include('home/_dish_sheet.html.twig') }}
+    {{ include('home/_order_sheet.html.twig') }}
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="menu-data">{{ menu|merge({debug: app.debug, symbol: currency_symbol()})|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>
+{% endblock %}

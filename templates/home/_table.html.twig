@@ -1,0 +1,28 @@
+<section id="table" class="table" aria-label="Pizzas on the table">
+    <div class="stage">
+        <div class="dishes">
+            {% for pizza in wheel %}
+                <article class="dish">
+                    <p class="count rise" aria-label="Pizza {{ loop.index }} of {{ loop.length }}">{{ '%02d'|format(loop.index) }}<i></i>{{ '%02d'|format(loop.length) }}</p>
+                    <{{ loop.first ? 'h1' : 'h2' }} class="title" aria-label="{{ pizza.name }}">
+                        {%- for word in pizza.name|split(' ') %}<span class="word" aria-hidden="true"><span>{{ word }}</span></span> {% endfor -%}
+                    </{{ loop.first ? 'h1' : 'h2' }}>
+                    <p class="about rise">{{ pizza.description }}</p>
+                    <ul class="chips rise">
+                        {% for ingredient in pizza.ingredients %}<li class="chip">{{ ingredient.label }}</li>{% endfor %}
+                    </ul>
+                    <p class="buy rise">
+                        <strong>{{ pizza.price|amount }}<small>{{ currency_symbol() }}</small></strong>
+                        <button class="button" type="button" data-open="{{ pizza.id }}">See and order</button>
+                    </p>
+                </article>
+            {% endfor %}
+        </div>
+        <div class="dots" role="group" aria-label="Choose a pizza">
+            <button class="arrow" type="button" data-step="-1" aria-label="Previous pizza"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+            <span class="marks">{% for pizza in wheel %}<button type="button" aria-label="{{ pizza.name }}"></button>{% endfor %}</span>
+            <button class="arrow" type="button" data-step="1" aria-label="Next pizza"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+        <p class="hint" aria-hidden="true">Spin the table</p>
+    </div>
+</section>
